@@ -3,7 +3,6 @@
 > A full-featured, role-based Library Management System built with ASP.NET Core MVC (.NET 10), following clean architecture principles.
 
 🌐 **Live Demo:** [https://bookano.runasp.net](https://bookano.runasp.net)  
-🔑 **Demo Credentials:** Username: `Admin` · Password: `P@ssword1504`
 
 ---
 
@@ -30,7 +29,7 @@
 
 ## Overview
 
-**Bookano** is a production-ready Library Management System designed to manage books, subscribers, rentals, and users through a clean web interface. It supports full CRUD operations, rental lifecycle management (borrow → extend → return), subscription tracking, automated daily notifications via Email and WhatsApp, and comprehensive reporting with Excel and PDF export.
+**Bookano** is a portfolio Library Management System designed to manage books, subscribers, rentals, and users through a clean web interface. It supports full CRUD operations, rental lifecycle management (borrow → extend → return), subscription tracking, automated daily notifications via Email and WhatsApp, and comprehensive reporting with Excel and PDF export.
 
 ---
 
@@ -39,10 +38,8 @@
 | Detail | Value |
 |---|---|
 | 🌐 URL | [https://bookano.runasp.net](https://bookano.runasp.net) |
-| 👤 Username | `Admin` |
-| 🔑 Password | `P@ssword1504` |
 
-The admin account has full access to all modules (Admin + Archive + Reception roles).
+The hosted demo is for portfolio evaluation. Contact the maintainer if authenticated access is needed. Use only synthetic demo data. Never publish or reuse administrator credentials.
 
 ---
 
@@ -243,7 +240,7 @@ cd bookano
 
 #### 1. Configure secrets
 
-Create a `appsettings.Development.json` or use [.NET User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets):
+Use [.NET User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets):
 
 ```bash
 cd Bookano.Web
@@ -260,8 +257,7 @@ dotnet user-secrets set "WhatsAppConfigurations:AccessToken" "<access-token>"
 #### 2. Apply migrations
 
 ```bash
-cd Bookano.Web
-dotnet ef database update --project ../Bookano.Infrastructure
+dotnet ef database update --project ../Bookano.Infrastructure --startup-project .
 ```
 
 EF Core migrations are stored in `Bookano.Infrastructure/Persistence/Migrations`.
@@ -269,18 +265,12 @@ EF Core migrations are stored in `Bookano.Infrastructure/Persistence/Migrations`
 #### 3. Run the app
 
 ```bash
-dotnet run --project Bookano.Web
+dotnet run
 ```
 
 The database seeder (`DatabaseInitializer.SeedAsync`) runs on startup and creates:
 - Roles: `Admin`, `Archive`, `Reception`
-- Default admin user:
-
-| Field | Value |
-|---|---|
-| Username | `admin` |
-| Email | `admin@bookano.com` |
-| Password | `P@ssword1504` |
+- A seeded administrator account for local development. Set a unique administrator password before deploying; do not reuse published demo credentials.
 
 ---
 
@@ -460,8 +450,6 @@ Bookano/
 ```
 
 ---
-
-## License
 
 ## License
 
